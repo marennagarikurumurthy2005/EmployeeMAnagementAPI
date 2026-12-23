@@ -6,7 +6,7 @@ using EmployeeManagementAPI.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Register controllers
-builder.Services.AddScoped<EmployeeServices>();
+builder.Services.AddSingleton<IEmployeeServices,EmployeeServices>();
 builder.Services.AddControllers();
 
 // Register Swagger services

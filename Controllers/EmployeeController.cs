@@ -30,8 +30,8 @@ namespace EmployeeManagementAPI.Controllers
     [Route("[controller]")]
     public class EmployeeController : ControllerBase
     {
-        private readonly EmployeeServices _service;
-        public EmployeeController(EmployeeServices services)
+        private readonly IEmployeeServices _service;
+        public EmployeeController(IEmployeeServices services)
         {
             _service = services;
         }
@@ -67,6 +67,27 @@ namespace EmployeeManagementAPI.Controllers
                 new {id = createdEmp.id},
                 createdEmp
             );
+        }
+        [HttpPut("{id}")]
+        public IActionResult UpdateEmp(int id, Employee employee)
+        {
+            bool Update = _service.Update(id,employee);
+            if (!Update)
+            {
+                return NotFound("Employee Not found");
+            }
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public IActionResult DelEmp(int id)
+        {
+            bool del = _service.Delete(id);
+            if (!del)
+            {
+                return NotFound("Employee Not found");
+            }
+            return Ok("Delete Success");
         }
     }
 }
